@@ -1,0 +1,69 @@
+capture:
+  latest_customer_region:
+    left: 1650
+    top: 820
+    width: 620
+    height: 150
+  chat_context_region:
+    left: 1550
+    top: 220
+    width: 780
+    height: 760
+  input_region:
+    left: 1550
+    top: 1040
+    width: 780
+    height: 180
+  save_debug_images: true
+  ocr_scale: 1.5
+  pre_capture_delay_seconds: 0
+  expected_foreground_titles:
+    - 拼多多工作台
+    - PddWorkbench
+
+ocr:
+  min_confidence: 0.45
+  noise_keywords:
+    - 发送
+    - 输入内容
+    - 表情
+    - 图片
+    - 常用语
+    - 已读
+    - 未读
+    - 订单详情
+
+rag:
+  knowledge_dir: knowledge_base
+  top_k: 4
+  chunk_size: 260
+  chunk_overlap: 50
+
+model:
+  base_url: https://your-provider.example.com/v1
+  model: your-chat-model
+  api_key: ""
+  api_key_env: PDD_CS_API_KEY
+  temperature: 0.2
+  max_tokens: 320
+  timeout_seconds: 60
+
+automation:
+  paste_reply: false
+  replace_existing_text: true
+  send_after_paste: false
+  input_click_point:
+    x: 1940
+    y: 1170
+
+prompt:
+  store_name: 你的拼多多店铺
+  assistant_name: 店铺客服助手
+  fallback_reply: 这边需要帮您转人工进一步核实，请您稍等一下。
+  hard_rules:
+    - 只能依据给定的聊天内容和知识库回复，不能编造政策、库存、赔付和时效。
+    - 回复要简短、礼貌、像真人客服，控制在 1 到 3 句。
+    - 涉及赔偿承诺、异常售后、敏感投诉、平台争议或知识不足时，必须转人工。
+    - 不要输出 markdown，不要输出多余解释。
+
+artifacts_dir: runs
